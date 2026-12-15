@@ -7,10 +7,16 @@ in the one pocket that had already been checked four times.
 
 import os
 
-TEXT = (
-    "Traffic was fine — my keys hid for ten minutes in the pocket "
-    "I'd already checked four times, purely for the drama."
-)
+SETUP = "Traffic was fine — my keys hid for ten minutes in the pocket "
+TWIST = "I'd already checked four times, purely for the drama."
+
+
+def build_entry() -> str:
+    """Assemble the excuse: innocent traffic, theatrical keys."""
+    return SETUP + TWIST
+
+
+TEXT = build_entry()
 
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
