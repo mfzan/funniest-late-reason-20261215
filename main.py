@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Write the funniest late excuse to /output/entry.txt.
+
+No traffic, no alarm clock: the keys staged a ten-minute drama
+in the one pocket that had already been checked four times.
+"""
+
+import os
+
+TEXT = (
+    "Traffic was fine — my keys hid for ten minutes in the pocket "
+    "I'd already checked four times, purely for the drama."
+)
+
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+MAX_CHARS = 200
+
+
+def validate(text: str) -> None:
+    if not text.strip():
+        raise ValueError("entry must not be only whitespace")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(f"entry is {len(text)} chars, must be 1-{MAX_CHARS}")
+    text.encode("utf-8")
+
+
+def main() -> None:
+    os.umask(0o022)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    validate(TEXT)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as fh:
+        fh.write(TEXT)
+    os.chmod(OUTPUT_PATH, 0o644)
+
+
+if __name__ == "__main__":
+    main()
